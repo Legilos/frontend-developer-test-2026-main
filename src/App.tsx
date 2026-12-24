@@ -12,6 +12,20 @@ import type { Device } from './types';
 export default function App() {
 	const { devices, refresh } = useDiscovery();
 	const [loginTarget, setLoginTarget] = useState<Device | null>(null);
+	const [loggedOutDevices, setLoggedOutDevices] = useState<Set<string>>(
+		() => new Set(),
+	);
+
+	function handleLoginDone() {
+		if (loginTarget) {
+			setLoggedOutDevices((current) => {
+				const next = new Set(current);
+				next.delete(loginTarget.id);
+				return next;
+			});
+		}
+		refresh();
+	}
 
 	return (
 		<div>
@@ -57,11 +71,26 @@ export default function App() {
 							<td>{String(d.favorite)}</td>
 							<td>{String(d.online)}</td>
 							<td>{d.lastSeen}</td>
-							<td>{d.authState}</td>
 							<td>
-								<button type="button" onClick={() => setLoginTarget(d)}>
-									log in
-								</button>
+								{loggedOutDevices.has(d.id) ? 'logged out' : d.authState}
+							</td>
+							<td>
+								{d.authState === 'ok' && !loggedOutDevices.has(d.id) ? (
+									<button
+										type="button"
+										onClick={() =>
+											setLoggedOutDevices(
+												(current) => new Set(current).add(d.id),
+											)
+										}
+									>
+										log out
+									</button>
+								) : (
+									<button type="button" onClick={() => setLoginTarget(d)}>
+										log in
+									</button>
+								)}
 							</td>
 						</tr>
 					))}
@@ -71,7 +100,7 @@ export default function App() {
 				<LoginModal
 					device={loginTarget}
 					onClose={() => setLoginTarget(null)}
-					onDone={refresh}
+					onDone={handleLoginDone}
 				/>
 			) : null}
 		</div>

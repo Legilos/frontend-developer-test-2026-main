@@ -186,6 +186,8 @@ try {
 				}
 
 				device.authState = 'ok';
+
+				
 				// This one answers 200 with a body that isn't the documented shape.
 				if (device.authBehaviour === 'malformed') {
 					return json({ status: 'OK', authenticated: 'yes' });
