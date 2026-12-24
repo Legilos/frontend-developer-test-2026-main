@@ -15,10 +15,12 @@ export default function App() {
 
 	return (
 		<div>
+			<div className="refreshButton">
+				<button type="button" onClick={refresh}>
+					refresh
+				</button>
+			</div>
 			<h1>Device Manager</h1>
-			<button type="button" onClick={refresh}>
-				refresh
-			</button>
 			<table border={1}>
 				<thead>
 					<tr>
