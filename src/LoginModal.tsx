@@ -32,17 +32,8 @@ export default function LoginModal({
 	}
 
 	return (
-		<div
-			style={{
-				position: 'fixed',
-				top: 100,
-				left: 100,
-				border: '1px solid black',
-				background: 'white',
-				padding: 10,
-			}}
-		>
-			<div>Log in to {device.ip}</div>
+		<div className="login-modal" >
+			<div className='login-modal-title'>Log in to {device.ip}</div>
 			<div>
 				<input
 					value={username}
@@ -58,7 +49,7 @@ export default function LoginModal({
 					placeholder="password"
 				/>
 			</div>
-			{failed ? <div>failed</div> : null}
+			{failed ? <div className="failedText">login failed, please check your credentials</div> : null}
 			<button type="button" onClick={() => void submit()} disabled={busy}>
 				{busy ? 'wait' : 'log in'}
 			</button>
